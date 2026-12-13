@@ -14,8 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="./assets/stepdev.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/dm-sans.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/onest-cyrillic.woff2">
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script defer src="./script.js?v=3"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script defer src="./script.js?v=4"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -49,6 +49,7 @@
       <a href="#about">О студии</a>
       <a href="#services">Что делаем</a>
       <a href="#reviews">Отзывы</a>
+      <a href="#contact">Контакты</a>
       <a href="https://t.me/stepdev_777" target="_blank" rel="noopener noreferrer">Канал <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
     </nav>
     <a class="button message" href="https://t.me/madgek" target="_blank" rel="noopener noreferrer">
@@ -134,23 +135,15 @@
       </button>
     </div>
 
-    <section class="work wrap" id="works" aria-labelledby="works-title">
-      <div class="work-header">
-        <h2 id="works-title">Избранные работы</h2>
-        <div class="switch" hidden>
-          <button type="button" class="round prev" aria-label="Предыдущая работа" aria-controls="shelf">
-            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          </button>
-          <button type="button" class="round next" aria-label="Следующая работа" aria-controls="shelf">
-            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          </button>
-        </div>
-      </div>
+    <section class="work" id="works" aria-label="Избранные работы">
+      <h2 class="kinetic" aria-label="Портфолио">
+        <span aria-hidden="true">Портф<span class="watch"><i></i></span>лио</span>
+      </h2>
       <ul class="shelf" id="shelf">
         <li>
           <a class="project" href="https://t.me/otzivi_stepdev/36" target="_blank" rel="noopener noreferrer">
             <img src="./assets/portfolio.webp" alt="" width="1448" height="1086">
-            <h3>Портфолио студента ГУАП <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+            <h3>Сайт студента ГУАП <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
             <p>Веб-разработка</p>
           </a>
           <p hidden>Собрали одностраничный сайт, чтобы студент мог показать свои проекты на собеседовании. Сверстали адаптивную галерею на HTML и CSS, добавили проверку полей формы на JavaScript. К отчёту приложили QR-код, по которому сайт можно открыть с телефона.</p>
@@ -158,7 +151,7 @@
         <li>
           <a class="project" href="https://t.me/otzivi_stepdev/25" target="_blank" rel="noopener noreferrer">
             <img src="./assets/video.webp" alt="" width="1448" height="1086">
-            <h3>Как видео влияет на студентов <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+            <h3>Видео и&nbsp;студенты <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
             <p>Исследование по социологии</p>
           </a>
           <p hidden>Разобрали ответы 25 студентов о том, какие видео они смотрят, кому из блогеров доверяют и как рекомендации меняют их привычки. Для отчёта на 12 страниц подготовили 13 графиков и связали результаты опроса с теорией социализации.</p>
@@ -166,7 +159,7 @@
         <li>
           <a class="project" href="https://t.me/stepdev_777/34" target="_blank" rel="noopener noreferrer">
             <img src="./assets/archive.webp" alt="" width="1448" height="1086">
-            <h3>Архив проектов StepDev <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+            <h3>Архив StepDev <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
             <p>Приложение для команды</p>
           </a>
           <p hidden>Когда студенту снова нужен файл, искать его по всей переписке неудобно. Мы сделали внутреннее приложение для навигации по папкам. Теперь команда может открыть архив, найти нужный проект и повторно отправить материалы.</p>
@@ -174,12 +167,37 @@
         <li>
           <a class="project" href="https://t.me/otzivi_stepdev/34" target="_blank" rel="noopener noreferrer">
             <img src="./assets/data.webp" alt="" width="1448" height="1086" loading="lazy">
-            <h3>Отчёт в Excel <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+            <h3>Аналитика в Excel <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
             <p>Анализ данных</p>
           </a>
           <p hidden>Настроили формулы и фильтры для рабочих таблиц. Применили условное форматирование, чтобы сразу видеть самые высокие и низкие значения. Для отчёта собрали сводные таблицы и построили диаграммы с линиями тренда.</p>
         </li>
+        <li>
+          <a class="project" href="https://t.me/otzivi_stepdev/10" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/scholarship.webp" alt="" width="1448" height="1086" loading="lazy">
+            <h3>Портфолио для стипендии <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+            <p>Оформление достижений</p>
+          </a>
+          <p hidden>Собрали достижения студента в одно портфолио для подачи на стипендию. Разложили материалы по разделам и сверили их с требованиями к заявке. В отзыве студент отдельно отметил структуру портфолио и то, что мы уложились в срок.</p>
+        </li>
+        <li>
+          <a class="project" href="https://t.me/otzivi_stepdev/15" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/flet.webp" alt="" width="1448" height="1086" loading="lazy">
+            <h3>Приложение на Flet <svg class="icon" aria-hidden="true"><use href="#out"/></svg></h3>
+            <p>Дипломный проект</p>
+          </a>
+          <p hidden>Разработали интерфейс приложения на Flet. Продумали навигацию между экранами и добавили тёмную тему. Студент проверил приложение на своём старом ноутбуке и отметил, что переходы работают быстро.</p>
+        </li>
       </ul>
+      <div class="switch" hidden>
+        <button type="button" class="round prev" aria-label="Предыдущая работа" aria-controls="shelf">
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+        <span class="counter" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" class="round next" aria-label="Следующая работа" aria-controls="shelf">
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
@@ -208,10 +226,34 @@
             <blockquote>Вы вдохновляете меня своими вопросами, старанием и&nbsp;прогрессом!</blockquote>
             <figcaption><a href="https://t.me/stepdev_777/15" target="_blank" rel="noopener noreferrer">Из письма ученикам в канале StepDev <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
           </figure>
+          <figure hidden>
+            <blockquote>Чтобы делать великое дело, нужно любить то, чем занимаешься.</blockquote>
+            <figcaption><a href="https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says" target="_blank" rel="noopener noreferrer">Стив Джобс, речь в Стэнфорде <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure hidden>
+            <blockquote>Единственный способ освоить новый язык программирования — писать на&nbsp;нём программы.</blockquote>
+            <figcaption><a href="https://cs.stanford.edu/people/eroberts/jtf/tutorial/Introduction.html" target="_blank" rel="noopener noreferrer">Брайан Керниган и Деннис Ритчи, «Язык программирования C» <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure hidden>
+            <blockquote>Не бойтесь задавать вопросы. Не&nbsp;бойтесь просить о&nbsp;помощи, когда она вам нужна.</blockquote>
+            <figcaption><a href="https://obamawhitehouse.archives.gov/mediaresources/PreparedSchoolRemarks/" target="_blank" rel="noopener noreferrer">Барак Обама, обращение к школьникам <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure hidden>
+            <blockquote>Если решение легко объяснить, возможно, это хорошая идея.</blockquote>
+            <figcaption><a href="https://peps.python.org/pep-0020/" target="_blank" rel="noopener noreferrer">Тим Петерс, «Дзен Python» <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure hidden>
+            <blockquote>Не бойтесь ошибаться. Зачастую именно из&nbsp;ошибок рождаются лучшие идеи.</blockquote>
+            <figcaption><a href="https://obamawhitehouse.archives.gov/the-press-office/remarks-first-lady-national-science-bowl" target="_blank" rel="noopener noreferrer">Мишель Обама, Национальный научный турнир <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure hidden>
+            <blockquote>Лучший способ научиться жить со&nbsp;своими ограничениями — знать их.</blockquote>
+            <figcaption><a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html" target="_blank" rel="noopener noreferrer">Эдсгер Дейкстра, «Скромный программист» <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
         </div>
         <button type="button" class="text-action" hidden>
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-4l2 2m0-5v5h-5m5 6a8 8 0 0 1-14 4l-2-2m0 5v-5h5"/></svg>
-          Другая цитата
+          Другая цитата <span class="number"></span>
         </button>
       </div>
     </section>
@@ -302,16 +344,25 @@
     </section>
   </main>
 
-  <footer>
+  <footer id="contact">
     <div class="wrap">
       <div class="contact">
-        <div>
-          <h2>Обсудим проект?</h2>
-          <p>Пришлите задание и&nbsp;срок сдачи в&nbsp;Telegram. Если уже начали, покажите, что получилось.</p>
-        </div>
-        <a class="button" href="https://t.me/madgek" target="_blank" rel="noopener noreferrer">
-          <svg class="icon" aria-hidden="true"><use href="#telegram"/></svg> Написать в Telegram
+        <h2 class="kinetic" aria-label="Обсудим проект?">
+          <span aria-hidden="true">Обсудим</span> <span aria-hidden="true">пр<span class="watch"><i><svg aria-hidden="true"><use href="#heart"/></svg></i></span>ект?</span>
+        </h2>
+        <p>Расскажите, что нужно сдать и&nbsp;к&nbsp;какой дате. Можно прикрепить задание, код или скриншот ошибки. Мы&nbsp;посмотрим, что уже готово, и&nbsp;предложим, с&nbsp;чего начать.</p>
+        <a class="button send" href="https://t.me/madgek" target="_blank" rel="noopener noreferrer">
+          <span class="plane" aria-hidden="true"><svg class="icon"><use href="#telegram"/></svg></span>
+          <span>Написать в Telegram</span>
+          <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
         </a>
+        <details class="example">
+          <summary>Пример сообщения <svg class="icon" aria-hidden="true"><use href="#cross"/></svg></summary>
+          <div>
+            <p>Привет! У меня курсовая по Python, сдача через две недели. Код запускается, но при загрузке таблицы появляется ошибка. Можете помочь разобраться? Прикладываю задание и скриншот.</p>
+            <button type="button" hidden aria-live="polite">Скопировать пример</button>
+          </div>
+        </details>
       </div>
       <div class="footer-links">
         <span>© StepDev</span>
@@ -326,7 +377,7 @@
     <button type="button" class="round close" aria-label="Закрыть проект" autofocus>
       <svg class="icon" aria-hidden="true"><use href="#cross"/></svg>
     </button>
-    <div class="project-details">
+    <div class="project-details" id="project-details">
       <img alt="" width="1448" height="1086">
       <div>
         <p class="category"></p>
@@ -334,6 +385,15 @@
         <p class="description"></p>
         <a class="text-action" target="_blank" rel="noopener noreferrer">Публикация в Telegram <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
+    </div>
+    <div class="switch">
+      <button type="button" class="round prev" aria-label="Предыдущий проект" aria-controls="project-details">
+        <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+      </button>
+      <span class="counter" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" class="round next" aria-label="Следующий проект" aria-controls="project-details">
+        <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+      </button>
     </div>
   </dialog>
 </body>

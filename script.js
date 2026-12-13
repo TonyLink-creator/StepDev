@@ -229,33 +229,79 @@ document.addEventListener('pointerdown', dismissMenu);
 document.addEventListener('focusin', dismissMenu);
 matchMedia('(max-width: 56rem)').addEventListener('change', () => toggleMenu(false));
 
-// Keep touch scrolling native. Only move an item if an arrow reaches an edge.
+// Fixed order keeps native snap points stable through swipes and rapid taps.
 const shelf = document.querySelector('#shelf');
-function moveShelf(direction) {
-  const first = shelf.firstElementChild;
-  const step = first.nextElementSibling.offsetLeft - first.offsetLeft;
-  const end = shelf.scrollWidth - shelf.clientWidth;
-  if (direction === 1 && shelf.scrollLeft >= end - 1) {
-    shelf.append(first);
-    shelf.scrollLeft = end - step;
-  } else if (direction === -1 && shelf.scrollLeft <= 1) {
-    shelf.prepend(shelf.lastElementChild);
-    shelf.scrollLeft = step;
-  }
-  shelf.scrollBy({ left: direction * step, behavior: root.classList.contains('still') ? 'instant' : 'smooth' });
+const projects = [...shelf.querySelectorAll('.project')];
+const paging = document.querySelector('.work .switch');
+const workCount = paging.querySelector('.counter');
+const wrapIndex = i => (i + projects.length) % projects.length;
+const countText = i => (i + 1) + ' / ' + projects.length;
+const maxScroll = () => shelf.scrollWidth - shelf.clientWidth;
+let shown, lastStart;
+const positionOf = i => lastStart ? maxScroll() * i / lastStart : 0;
+const nearest = () => {
+  const step = positionOf(1);
+  return step ? Math.max(0, Math.min(lastStart, Math.round(shelf.scrollLeft / step))) : 0;
+};
+let destination = null;
+function updateShelf() {
+  const index = nearest();
+  if (destination !== null && Math.abs(shelf.scrollLeft - positionOf(destination)) <= 2) destination = null;
+  const start = destination ?? index;
+  const text = shown === 1 ? countText(start) : (start + 1) + '–' + (start + shown) + ' / ' + projects.length;
+  projects.forEach((project, i) => project.parentElement.classList.toggle('active', index === i));
+  if (workCount.textContent !== text) workCount.textContent = text;
 }
-document.querySelector('.prev').addEventListener('click', () => moveShelf(-1));
-document.querySelector('.next').addEventListener('click', () => moveShelf(1));
-document.querySelector('.switch').hidden = false;
+function goToProject(index, smooth = true) {
+  if (maxScroll() <= 1) return;
+  destination = Math.min(index, lastStart);
+  shelf.scrollTo({
+    left: positionOf(destination),
+    behavior: smooth && !root.classList.contains('still') ? 'smooth' : 'instant'
+  });
+  updateShelf();
+}
+function cancelDestination() {
+  destination = null;
+  updateShelf();
+}
+function layoutShelf() {
+  shown = Number(getComputedStyle(shelf).getPropertyValue('--shown')) || 1;
+  lastStart = Math.max(0, projects.length - shown);
+  paging.hidden = lastStart === 0;
+  cancelDestination();
+}
+function bindArrows(container, move) {
+  container.querySelector('.prev').addEventListener('click', () => move(-1));
+  container.querySelector('.next').addEventListener('click', () => move(1));
+}
+bindArrows(paging, direction => {
+  const next = (destination ?? nearest()) + direction;
+  goToProject(next < 0 ? lastStart : next > lastStart ? 0 : next);
+});
+shelf.addEventListener('scroll', updateShelf, { passive: true });
+shelf.addEventListener('pointerdown', cancelDestination, { passive: true });
+shelf.addEventListener('wheel', cancelDestination, { passive: true });
+shelf.addEventListener('focusin', event => {
+  const index = projects.indexOf(event.target);
+  if (index >= 0 && event.target.matches(':focus-visible')) goToProject(index, false);
+});
+if ('ResizeObserver' in window) new ResizeObserver(layoutShelf).observe(shelf);
+else window.addEventListener('resize', layoutShelf);
+window.addEventListener('load', layoutShelf);
+layoutShelf();
 
 const switchQuote = document.querySelector('.founder button');
 const sayings = document.querySelectorAll('.founder figure');
+const sayingCount = switchQuote.querySelector('.number');
 let saying = 0;
+sayingCount.textContent = '1 / ' + sayings.length;
 switchQuote.hidden = false;
 switchQuote.addEventListener('click', () => {
   sayings[saying].hidden = true;
   saying = (saying + 1) % sayings.length;
   sayings[saying].hidden = false;
+  sayingCount.textContent = (saying + 1) + ' / ' + sayings.length;
   if (!root.classList.contains('still')) {
     switchQuote.querySelector('svg').animate({ transform: ['rotate(0)', 'rotate(180deg)'] }, 300);
     sayings[saying].animate({ opacity: [0, 1] }, 300);
@@ -321,50 +367,137 @@ controls.hidden = false;
 selectReview(0);
 controls.querySelector('button:first-child').addEventListener('click', () => selectReview(-1));
 controls.querySelector('button:last-child').addEventListener('click', () => selectReview(1));
-let swipeStart;
-quotes.addEventListener('touchstart', event => {
-  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
-}, { passive: true });
-quotes.addEventListener('touchend', event => {
-  if (!swipeStart) return;
-  const end = event.changedTouches[0];
-  const dx = end.clientX - swipeStart.clientX;
-  const dy = end.clientY - swipeStart.clientY;
-  if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) selectReview(dx < 0 ? 1 : -1);
-  swipeStart = null;
-});
-
-if ('IntersectionObserver' in window) {
-  const arrival = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      arrival.unobserve(target);
-      if (!root.classList.contains('still')) target.classList.add('arrived');
-    }
-  }, { threshold: .12 });
-  document.querySelectorAll('.books, .founder, .quotes').forEach(element => arrival.observe(element));
+// Let the browser scroll vertically. A horizontal gesture changes the item.
+function onSwipe(element, move) {
+  let start;
+  element.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  element.addEventListener('touchcancel', () => { start = null; });
+  element.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) move(dx < 0 ? 1 : -1);
+    start = null;
+  });
 }
+onSwipe(quotes, selectReview);
 
 const dialog = document.querySelector('dialog');
 if (dialog.showModal) {
-  for (const project of shelf.querySelectorAll('.project')) {
+  const panel = dialog.querySelector('.project-details');
+  const cover = panel.querySelector('img');
+  const title = panel.querySelector('h2');
+  const counter = dialog.querySelector('.counter');
+  let selected = 0;
+  let opener;
+  function showProject(index) {
+    selected = index;
+    const project = projects[index];
+    cover.src = project.querySelector('img').src;
+    title.textContent = project.querySelector('h3').textContent.trim();
+    panel.querySelector('.category').textContent = project.querySelector('p').textContent;
+    panel.querySelector('.description').textContent = project.nextElementSibling.textContent;
+    panel.querySelector('a').href = project.href;
+    counter.textContent = countText(index);
+    panel.scrollTop = 0;
+  }
+  function changeProject(direction) {
+    showProject(wrapIndex(selected + direction));
+    if (!root.classList.contains('still')) {
+      panel.animate([
+        { opacity: .4, transform: 'translateX(' + direction * 4 + '%)' },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 330, easing: 'ease-out' });
+    }
+  }
+  projects.forEach((project, index) => {
     project.setAttribute('aria-haspopup', 'dialog');
     project.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      dialog.querySelector('img').src = project.querySelector('img').src;
-      dialog.querySelector('h2').textContent = project.querySelector('h3').textContent.trim();
-      dialog.querySelector('.category').textContent = project.querySelector('p').textContent;
-      dialog.querySelector('.description').textContent = project.nextElementSibling.textContent;
-      dialog.querySelector('a').href = project.href;
+      opener = project;
+      showProject(index);
       dialog.showModal();
-      dialog.scrollTop = 0;
+      panel.scrollTop = 0;
     });
-  }
+  });
+  bindArrows(dialog, changeProject);
+  onSwipe(panel, changeProject);
+  document.addEventListener('keydown', event => {
+    if (!dialog.open || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      changeProject(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
+  dialog.addEventListener('close', () => {
+    if (dialog.open || (document.activeElement !== opener && document.activeElement !== document.body)) return;
+    goToProject(selected, false);
+    projects[selected].focus({ preventScroll: true });
+  });
+}
+
+const example = document.querySelector('.example');
+const copy = example.querySelector('button');
+if (navigator.clipboard) {
+  copy.hidden = false;
+  const label = copy.textContent;
+  let reset;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(example.querySelector('p').innerText);
+      copy.textContent = 'Пример скопирован';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(example.querySelector('p'));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = 'Скопируйте выделенный текст';
+    }
+    clearTimeout(reset);
+    reset = setTimeout(() => { copy.textContent = label; }, 3500);
+  });
+}
+
+// The page stays in normal document flow. Only the artwork travels towards the viewer.
+if ('IntersectionObserver' in window) {
+  const arrival = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting, boundingClientRect } of entries) {
+      if (isIntersecting) {
+        target.classList.remove('waiting');
+        target.classList.add('arrived');
+      } else if (boundingClientRect.top >= window.innerHeight && !target.matches(':focus-within')) {
+        target.classList.remove('arrived');
+        target.classList.add('waiting');
+      }
+    }
+  });
+  document.querySelectorAll(
+    '.kinetic, .shelf, .books, .story, .founder, .services-intro, .service-list, .practice, .review-heading, .quotes, .send'
+  ).forEach(element => arrival.observe(element));
+}
+
+// Follow the visitor as they explore the work or move towards the contact link.
+for (const stage of document.querySelectorAll('.work, .contact')) {
+  const eye = stage.querySelector('.watch');
+  const track = event => {
+    if (root.classList.contains('still')) return;
+    const rect = stage.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    eye.style.setProperty('--look', (12 + x * 76) + '%');
+    eye.classList.add('tracking');
+  };
+  stage.addEventListener('pointermove', track, { passive: true });
+  stage.addEventListener('pointerdown', track, { passive: true });
+  stage.addEventListener('pointerleave', () => eye.classList.remove('tracking'));
 }
 
 // A four-note startup sound, created only after the visitor presses the computer.

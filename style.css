@@ -27,6 +27,7 @@
   --accent: oklch(50.84% .2626 264.9);
   --accent-hover: oklch(42.98% .2288 265.3);
   --accent-fg: var(--surface);
+  --sun: oklch(87.63% .1207 81.05);
   --ice: oklch(94.6% .028 258);
   --paper: oklch(94.5% .123 96);
   --lilac: oklch(88.5% .075 299);
@@ -116,13 +117,14 @@ h2 {
 }
 .button { background: var(--fg); color: var(--surface); padding: .8rem 1.35rem }
 .button:active, .round:active { transform: scale(.96) }
-.primary, .contact .button {
+.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
   min-height: clamp(3.5rem, 4.35vw, 4rem);
   font-size: clamp(1rem, 1.3vw, 1.16rem);
   padding-inline: 1.65em;
   gap: .85em;
 }
-.primary { background: var(--accent); color: var(--accent-fg) }
 .text-action { gap: .55em }
 .text-action .icon { width: 1.08em; height: 1.08em }
 
@@ -230,41 +232,156 @@ h1 {
   20%, 55% { transform: translateY(-1.75%) rotate(1deg) }
   35%, 75% { transform: translateY(-.1%) rotate(-1deg) }
 }
-/* Projects */
-.work-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem }
-.switch:not([hidden]) { display: flex; gap: .625rem }
+/* A wide eye takes the place of О in both headings. */
+.kinetic {
+  --open: 4.65em;
+  font-size: min(8.7vw, 6.4rem);
+  font-weight: 580;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+.kinetic > span { white-space: nowrap }
+.watch {
+  display: inline-flex;
+  position: relative;
+  vertical-align: baseline;
+  margin-inline: .04em 0;
+  top: .018em;
+  width: var(--open);
+  height: .75em;
+  background: var(--surface);
+  border-radius: var(--pill);
+  overflow: hidden;
+}
+.watch i {
+  position: absolute;
+  height: 100%;
+  aspect-ratio: 1;
+  background: var(--fg);
+  border-radius: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.work .watch i::before {
+  content: "";
+  position: absolute;
+  top: 17%;
+  left: 20%;
+  width: 21%;
+  height: 21%;
+  background: var(--surface);
+  border-radius: 50%;
+}
+.work {
+  background: var(--sun);
+  padding-block: clamp(2.6rem, 5vw, 5rem) clamp(2.6rem, 6vw, 6.5rem);
+}
+.switch:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.15rem;
+}
+.switch .counter { text-align: center; min-width: 3em }
+.work .switch { margin-top: 1.4rem }
+.work .round { border-color: rgb(17 18 22 / 45%) }
 .prev .icon { rotate: 180deg }
 .shelf {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  --shown: 3;
+  --card: calc((100% - var(--gap) * 2) / 3);
+  --inset: var(--gap);
+  scroll-padding-inline: var(--inset);
+  display: flex;
+  position: relative;
   gap: var(--gap);
-  margin: clamp(1.5rem, 2.25vw, 2.25rem) 0 0;
-  padding: 0;
+  max-width: 115rem;
+  margin: clamp(1.75rem, 4vw, 4.5rem) auto 0;
+  padding: .5rem var(--inset);
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  overscroll-behavior-inline: contain;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 .shelf::-webkit-scrollbar { display: none }
-.shelf li { scroll-snap-align: start }
-.project { display: block }
-.project:focus-visible { outline-offset: -3px; border-radius: var(--radius) }
-.project img { width: 100%; border-radius: var(--radius) }
-.project h3 {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: .45rem;
-  font-size: clamp(1.25rem, 1.65vw, 1.55rem);
-  line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: -.03em;
-  margin: 1.15rem 0 .4rem;
+.shelf li { flex: 1 0 var(--card); min-width: 0; scroll-snap-align: start }
+.project {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding: 0 .7rem;
+  height: clamp(23rem, 42vw, 39rem);
+  background: var(--fg);
+  border-radius: var(--pill);
+  overflow: hidden;
+  color: var(--surface);
+  text-align: center;
+  -webkit-user-select: none;
+  user-select: none;
 }
-.project .icon { width: 1em; height: 1em; margin: .1em .15em 0 0 }
-.project p, .category { color: var(--muted) }
+.project img, .project::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.shelf li:first-child img { object-position: 43% center }
+.shelf li:nth-child(2) img { object-position: 80% center }
+.project::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(transparent 8%, rgb(10 9 23 / 60%) 44% 56%, transparent 92%);
+}
+.project h3 {
+  font-size: clamp(1.12rem, 1.58vw, 1.8rem);
+  letter-spacing: -.03em;
+  line-height: 1.12;
+  font-weight: 630;
+  text-wrap: balance;
+  max-width: 7em;
+}
+.project .icon {
+  position: absolute;
+  width: 1.1em;
+  height: 1.1em;
+  left: calc(50% - .55em);
+  bottom: 14%;
+  filter: drop-shadow(0 1px 5px #12122680);
+}
+.project p { display: none }
+.category { color: var(--muted) }
+@media (min-width: 70rem) {
+  .shelf { --shown: 6; scroll-snap-type: none }
+  .shelf li { flex: 1 1 0 }
+}
+@media (hover: hover) and (min-width: 70rem) {
+  .shelf li:is(:hover, :focus-within) { flex-grow: 1.72 }
+  .shelf li { transition: flex-grow .65s var(--ease) }
+  .shelf li:is(:hover, :focus-within) img { transform: scale(1.09) }
+  .project img { transition: transform 1.2s var(--ease) }
+}
+@media (max-width: 69.99rem) {
+  .project h3 { font-size: clamp(1.3rem, 2.45vw, 1.68rem) }
+  .project { padding-inline: .85rem; height: clamp(22rem, 49vw, 31rem) }
+}
+@media (max-width: 40rem) {
+  .shelf {
+    --shown: 1;
+    --card: min(66vw, 17rem);
+    --inset: calc((100% - var(--card)) / 2);
+    gap: .85rem;
+  }
+  .enhanced + main .shelf li:not(.active) h3 { opacity: 0 }
+  .project h3 { transition: opacity .3s ease; max-width: 8em }
+  .project { height: clamp(20rem, 108vw, 27rem) }
+  .project h3 { font-size: clamp(1.4rem, 6.1vw, 1.65rem) }
+  .kinetic { --open: 3.2em; font-size: 10.1vw }
+}
 
 /* Services */
 .services {
@@ -274,7 +391,7 @@ h1 {
   gap: 2.75rem 6%;
   margin-block: var(--section);
 }
-.services-intro p, .contact p {
+.services-intro p {
   max-width: 22em;
   font-size: clamp(1.125rem, 1.42vw, 1.3rem);
   line-height: 1.45;
@@ -305,22 +422,83 @@ details p { font-size: clamp(1rem, 1.28vw, 1.175rem); max-width: 37em; padding: 
 footer { background: var(--accent); color: var(--accent-fg) }
 footer :focus-visible { outline-color: currentColor }
 .contact {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: calc(var(--section) * .75) 0;
+  text-align: center;
+  padding-block: var(--section) calc(var(--section) * .8);
 }
-.contact h2 { font-size: clamp(2.35rem, 5.35vw, 5rem) }
-.contact p { max-width: 25em }
-.contact .button { background: var(--surface); color: var(--fg) }
-.contact .button:focus-visible { outline-color: var(--surface) }
+.contact h2 { --open: 2.94em; font-size: min(7.24vw, 6.7rem); letter-spacing: -.038em }
+.contact .watch { margin-inline: .045em .015em }
+.contact .watch i { display: grid; place-items: center }
+.watch svg { width: 51%; height: 51% }
+.contact > p {
+  margin: 1.5em auto;
+  max-width: 32em;
+  text-wrap: balance;
+  font-size: clamp(1.1rem, 1.65vw, 1.55rem);
+  line-height: 1.45;
+  letter-spacing: -.02em;
+}
+.contact .send {
+  background: var(--surface);
+  color: var(--fg);
+  position: relative;
+  overflow: hidden;
+  font-size: clamp(1rem, 1.6vw, 1.55rem);
+  min-height: 3.75em;
+  padding-inline: 1.6em;
+  gap: .8em;
+  transition: background .4s, transform var(--normal);
+}
+.send .plane { display: flex; font-size: 1.35em; color: var(--accent) }
+.send > .icon { width: 1em; height: 1em }
+.contact .send:focus-visible { outline-color: var(--surface) }
+.example { border: 0; margin: 1rem auto 0; max-width: 32rem }
+.example summary {
+  margin: auto;
+  padding: .6rem;
+  justify-content: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  gap: .55rem;
+  font-weight: 480;
+}
+.example[open] .icon { color: currentColor }
+.example > div {
+  margin-top: .65rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1.4rem 1.4rem 1.4rem 0;
+  text-align: left;
+  background: var(--ice);
+  color: var(--fg);
+}
+.example p { padding: 0; font-size: 1rem }
+.example button { color: var(--accent-hover); min-height: 2.75rem; margin-bottom: -.5rem; font-weight: 600 }
+.example button:focus-visible { outline-color: var(--accent) }
+@media (hover: hover) {
+  .example summary:hover { color: var(--paper) }
+  .contact .send:hover { background: var(--sun); color: var(--fg) }
+  .send:hover > .icon { transform: translate(15%, -15%) }
+}
+@media (max-width: 46rem) {
+  .contact h2 { --open: 2.75em; font-size: 13.95vw; line-height: .98 }
+  .contact h2 > span { display: block }
+  .contact > p { text-wrap: pretty; margin-block: 1.3em 1.55em }
+  .contact .send { padding-inline: 1.22em; gap: .6em }
+}
+
 .footer-links { padding: 1.5rem 0; border-top: 1px solid rgb(255 255 255 / 35%) }
 .footer-links span { margin-right: auto }
 .footer-links .round { border-color: rgb(255 255 255 / 50%) }
 
 /* Project view */
-html:has(dialog[open]) { overflow: hidden }
+html:has(dialog[open]) { overflow: hidden; overscroll-behavior: none }
+dialog[open] { display: flex; flex-direction: column; overflow: hidden }
+dialog .switch {
+  border-top: 1px solid var(--border);
+  flex: none;
+  padding: .65rem;
+}
+dialog .round { background: var(--surface) }
 dialog {
   border: 0;
   padding: 0;
@@ -339,9 +517,17 @@ dialog::backdrop { background: rgb(10 13 25 / 55%) }
 }
 @keyframes open-case { from { opacity: .3; transform: scale(.96) } }
 @keyframes unfold { from { opacity: .3; transform: translateY(-.35rem) } }
-.close { position: absolute; top: 1rem; right: 1rem; background: var(--surface) }
+.close { position: absolute; z-index: 1; box-shadow: 0 1px 8px #11121620; top: 1rem; right: 1rem; background: var(--surface) }
 .close .icon { rotate: 45deg }
-.project-details { display: grid; grid-template-columns: 46% auto; align-items: center }
+.project-details {
+  display: grid;
+  grid-template-columns: 46% auto;
+  align-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  touch-action: pan-y pinch-zoom;
+}
 .project-details img { width: 100%; align-self: stretch; height: 100%; object-fit: cover }
 .project-details > div { padding: 4.75rem 2.5rem 2.25rem }
 .project-details h2 { font-size: clamp(2rem, 3vw, 2.6rem); margin-block: .6rem 1.25rem }
@@ -349,7 +535,7 @@ dialog::backdrop { background: rgb(10 13 25 / 55%) }
 .project-details .text-action { margin-top: 1.25rem; color: var(--accent) }
 
 @media (hover: hover) {
-  nav a:hover, summary:hover, .project:hover h3, .actions .text-action:hover { color: var(--accent) }
+  nav a:hover, summary:hover, .actions .text-action:hover { color: var(--accent) }
   nav a:hover .icon, .project:hover .icon, .primary:hover .icon, .project-details a:hover .icon { transform: translate(10%,-10%) }
   .text-action:hover .down, .switch button:hover .icon { transform: translateX(12%) }
   .button:hover { background: var(--fg); color: var(--surface) }
@@ -368,18 +554,18 @@ dialog::backdrop { background: rgb(10 13 25 / 55%) }
 }
 @media (max-width: 68rem) {
   :root { --margin: 4.5vw }
+  nav { gap: 1.45vw; font-size: .94rem }
   .actions { gap: 1.25rem }
   .primary { padding-inline: 1.3rem }
   .computer { justify-self: end; width: 97% }
   .intro p { font-size: 1.79vw }
-  .shelf { grid-auto-columns: calc((100% - var(--gap)) / 2) }
 }
 @media (max-width: 56rem) {
   .header { grid-template-columns: auto 1fr auto; gap: .75rem; position: relative; z-index: 2 }
   .menu-button:not([hidden]) { display: inline-flex }
   .menu-button[aria-expanded=true] .icon { transform: rotate(45deg) }
   .menu-button[aria-expanded=true] .bars, .menu-button[aria-expanded=false] use { display: none }
-  nav { display: grid; grid-row: 2; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: .5rem }
+  nav { display: grid; grid-row: 2; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: .5rem; font-size: 1rem }
   .enhanced nav {
     position: absolute;
     top: 100%;
@@ -393,10 +579,11 @@ dialog::backdrop { background: rgb(10 13 25 / 55%) }
   .intro p br { display: none }
   .actions { font-size: .915rem; gap: 1rem }
   .primary { font-size: inherit; gap: .5rem; min-height: 3.125rem; padding-inline: 1.1rem }
-  .project-details { grid-template-columns: 1fr }
-  dialog { width: min(32rem, 92vw) }
+  .project-details { grid-template-columns: 1fr; grid-template-rows: auto 1fr; flex: auto }
+  dialog { width: min(32rem, 92vw); height: min(90dvh, 47rem) }
   .project-details > div { padding: 1.5rem }
-  .project-details img { height: auto }
+  .project-details img { height: auto; max-height: 40dvh }
+  .category { padding-right: 2.9rem }
 }
 @media (max-width: 46rem) {
   :root { --margin: max(5.2vw, 1.125rem) }
@@ -413,33 +600,39 @@ dialog::backdrop { background: rgb(10 13 25 / 55%) }
   .primary { min-height: 3.25rem; padding-inline: 1.25em }
   .computer { width: min(86%, 25rem); align-self: center }
   h2 { font-size: clamp(1.85rem, 6.7vw, 2.4rem) }
-  .work h2 { font-size: clamp(1.5rem, 6.3vw, 2.25rem) }
-  .switch:not([hidden]) { gap: .375rem }
-  .shelf { grid-auto-columns: 100%; margin-top: 1rem }
-  .project h3 { margin-top: .9rem }
-  .services-intro p, .contact p { margin-top: 1rem }
-  .contact { flex-direction: column; align-items: start; gap: 1.5rem }
+  .services-intro p { margin-top: 1rem }
   .footer-links { font-size: .9rem; gap: 1.125rem; padding-block: 1.25rem }
   .close { top: .75rem; right: .75rem; border: 0 }
   .project-details > div { padding: 1.25rem }
   .description { font-size: 1rem }
+}
+@media (max-height: 30rem) and (min-width: 34rem) {
+  .work { padding-block: 1.1rem }
+  .work .kinetic { font-size: min(9vw, 12svh) }
+  .shelf { margin-top: .75rem }
+  .work .switch { margin-top: .55rem }
+  .project { height: max(14rem, 55svh) }
+  .project h3 { font-size: 1.2rem }
+  dialog { width: 92vw }
+  .project-details { grid-template-columns: 38% auto; grid-template-rows: auto }
+  .project-details img { height: 100%; max-height: none }
+  .project-details > div { padding: 2rem 4.35rem 1rem 1.25rem }
+  .project-details h2 { font-size: 1.6rem }
+  dialog .switch { padding-block: .35rem }
 }
 @media (max-width: 24rem) {
   .message { font-size: .82rem; padding-inline: .8rem }
   .actions { gap: .75rem }
   .primary { padding-inline: .85rem }
   .text-action { gap: .3em }
-  .work h2 { font-size: 1.38rem }
   .footer-links { font-size: .835rem; gap: .8rem }
 }
 @media (max-width: 22rem) {
   .message .icon, .actions .text-action .icon { display: none }
   .brand { font-size: 1.35rem }
-  .work-header { align-items: end }
   .actions { flex-wrap: wrap; gap: .5rem }
   .actions .button { padding-inline: .75rem }
   .actions .button .icon { display: none }
-  .work h2 { max-width: 8em }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
@@ -522,12 +715,10 @@ dialog::backdrop { background: rgb(10 13 25 / 55%) }
 .motion .icon { width: 1.1em }
 .motion .play, .still .motion .pause { display: none }
 .still .motion .play { display: initial }
-.work { margin-top: clamp(2.8rem, 4.65vw, 4.5rem) }
 
 /* About the studio */
 figure, blockquote { margin: 0 }
 .about {
-  margin-block: var(--section);
   background: var(--ice);
   padding-block: calc(var(--section) * .78);
 }
@@ -584,18 +775,14 @@ figure, blockquote { margin: 0 }
   letter-spacing: -.045em;
   line-height: 1.14;
 }
-.founder figcaption { color: var(--muted); font-size: clamp(.95rem, 1.23vw, 1.125rem) }
+.founder .number { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 2.8em }
+.founder figcaption { text-wrap: balance; color: var(--muted); font-size: clamp(.95rem, 1.23vw, 1.125rem) }
 .founder > div { display: grid; align-items: center }
 .founder figure { grid-area: 1 / 1 }
 .founder figure[hidden] { display: block; visibility: hidden }
 .founder figcaption a { text-decoration: underline; text-underline-offset: .2em }
 .founder figcaption .icon { width: .86em; height: .86em }
 .founder .text-action:not([hidden]) { margin-top: .65rem; color: var(--accent-hover) }
-.books.arrived { animation: turn-page .65s var(--ease) }
-.founder.arrived > svg { animation: stamp .55s var(--ease) }
-@keyframes turn-page { from { opacity: .25; transform: translateX(-5%) rotate(-6deg) } }
-@keyframes stamp { from { opacity: 0; transform: scale(.6) rotate(-20deg) } }
-
 /* Pocket study card */
 .practice {
   position: relative;
@@ -713,7 +900,6 @@ html:not(.still) .stack:not(.arrived) figure[aria-hidden=true] { transform: none
   .practice { padding-inline: 1.1rem }
 }
 @media (max-width: 56rem) {
-  .enhanced nav a:last-child { grid-column: 1 / -1 }
   .about > div:first-child { grid-template-columns: 32% 1fr; gap: 5% }
   .books { width: 100% }
   .services { row-gap: 2rem }
@@ -725,7 +911,6 @@ html:not(.still) .stack:not(.arrived) figure[aria-hidden=true] { transform: none
 @media (max-width: 46rem) {
   .tape ul { font-size: 1.24rem }
   .tape li { padding-block: .75em; gap: .8em; margin-right: .8em }
-  .work { margin-top: 2.5rem }
   .about > div:first-child { display: flex; flex-direction: column; gap: 2rem }
   .books { width: min(68%, 18rem) }
   .story .text-action { margin-top: .7rem }
@@ -759,3 +944,74 @@ html:not(.still) .stack:not(.arrived) figure[aria-hidden=true] { transform: none
 @media (prefers-reduced-motion: reduce) {
   .header:not(.enhanced) + main .spark { animation: none }
 }
+
+/* Perspective entrances preserve the layout and the native scroll velocity. */
+@keyframes approach {
+  from { opacity: .04; transform: perspective(65rem) translate3d(0, 5rem, -34rem) rotateX(7deg) }
+  65% { opacity: 1 }
+  to { transform: perspective(65rem) translate3d(0, 0, 0) rotateX(0) }
+}
+@keyframes unroll {
+  0%, 15% { width: .75em }
+  75% { width: calc(var(--open) + .1em) }
+  100% { width: var(--open) }
+}
+@keyframes scan {
+  0%, 100% { left: 50% }
+  14%, 28% { left: 79% }
+  52%, 70% { left: 21% }
+}
+@keyframes wink {
+  0%, 83%, 89%, 100% { transform: scaleY(1) }
+  86% { transform: scaleY(.035) }
+}
+@keyframes open-cover {
+  0% { opacity: .1; clip-path: inset(14% 48% round 100vmax); transform: translateY(13%) scale(.58) }
+  35% { opacity: 1 }
+  80% { clip-path: inset(0 0 round 100vmax) }
+  100% { clip-path: inset(0 0 round 100vmax); transform: none }
+}
+@keyframes title-up {
+  from { transform: translateY(1.25em); opacity: 0 }
+}
+@keyframes heartbeat {
+  0%, 40%, 100% { transform: scale(1) }
+  12%, 28% { transform: scale(1.3) }
+  21% { transform: scale(.94) }
+}
+@keyframes flight {
+  0%, 100% { transform: translate(0, 0) }
+  13% { transform: translate(-8%, 12%) rotate(-12deg) }
+  49% { transform: translate(130%, -215%) rotate(9deg) }
+  50% { transform: translate(-190%, 170%) }
+  82% { transform: translate(5%, -4%) }
+}
+@keyframes open-chat {
+  0% { opacity: 0; clip-path: inset(0 calc(50% - 1.85em) round 100vmax); transform: translateY(2rem) scale(.6) }
+  32% { opacity: 1; clip-path: inset(0 calc(50% - 1.85em) round 100vmax) }
+  98%, 100% { clip-path: inset(0 0 round 100vmax); transform: none }
+}
+html:not(.still) .waiting:not(:focus-within) { opacity: 0 }
+html:not(.still) :is(.books, .story, .founder, .services-intro, .service-list, .practice, .review-heading, .quotes, .kinetic).arrived {
+  animation: approach 1.45s cubic-bezier(.16,.62,.22,1);
+}
+html:not(.still) .kinetic.arrived .watch {
+  animation: unroll 1.55s cubic-bezier(.27,.72,.26,1), wink 5s 1.7s ease infinite;
+}
+html:not(.still) .arrived .watch:not(.tracking) i { animation: scan 6.4s 1s ease-in-out infinite }
+html:not(.still) .watch.tracking i { left: var(--look); transition: left .42s var(--ease) }
+html:not(.still) .contact .arrived .watch svg { animation: heartbeat 2.4s 1.3s ease-in-out infinite }
+.shelf li:nth-child(2) { --delay: 90ms }
+.shelf li:nth-child(3) { --delay: 180ms }
+.shelf li:nth-child(4) { --delay: 270ms }
+.shelf li:nth-child(5) { --delay: 360ms }
+.shelf li:nth-child(6) { --delay: 450ms }
+html:not(.still) .shelf.arrived .project { animation: open-cover 1.42s var(--delay, 0ms) cubic-bezier(.16,.64,.26,1) backwards }
+html:not(.still) .shelf.arrived h3 { animation: title-up .75s calc(var(--delay, 0ms) + .45s) var(--ease) backwards }
+html:not(.still) .send.arrived { animation: open-chat 1.32s var(--ease) backwards }
+html:not(.still) .send.arrived span:not(.plane) { animation: title-up .55s .52s var(--ease) backwards }
+html:not(.still) .send.arrived .plane { animation: flight 1.05s 1.1s var(--ease) }
+html:not(.still) .send:is(:hover, :focus-visible) .plane svg { animation: flight .95s var(--ease) }
+.still :is(.shelf li, .project img, .send) { transition: none }
+.still .shelf li:is(:hover, :focus-within) { flex-grow: 1 }
+.still .shelf li:is(:hover, :focus-within) img { transform: none }
