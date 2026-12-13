@@ -560,6 +560,11 @@ dialog::backdrop { background: rgb(10 13 25 / 55%) }
   .computer { justify-self: end; width: 97% }
   .intro p { font-size: 1.79vw }
 }
+/* Reserve the menu button's space while the deferred script loads. */
+@media (max-width: 56rem) and (scripting: enabled) {
+  .header:not(.enhanced) nav { display: none }
+  .header:not(.enhanced) .menu-button[hidden] { display: inline-flex; visibility: hidden }
+}
 @media (max-width: 56rem) {
   .header { grid-template-columns: auto 1fr auto; gap: .75rem; position: relative; z-index: 2 }
   .menu-button:not([hidden]) { display: inline-flex }
