@@ -14,8 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="./assets/stepdev.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/dm-sans.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/onest-cyrillic.woff2">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./script.js"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script defer src="./script.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -28,6 +28,15 @@
     <symbol id="music" viewBox="0 0 18 18">
       <path fill="currentColor" d="M4 2h6V1h6v13h-1v1h-4v-1h-1v-3h1v-1h3V5h-4v1H6v10H5v1H1v-1H0v-3h1v-1h3z"/>
     </symbol>
+    <symbol id="spark" viewBox="0 0 22 22">
+      <path fill="currentColor" d="M10 0h2v5h2v3h3v2h5v2h-5v2h-3v3h-2v5h-2v-5H8v-3H5v-2H0v-2h5V8h3V5h2z"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 18 16">
+      <path fill="currentColor" d="M2 0h5v2h4V0h5v2h2v6h-2v2h-2v2h-2v2h-2v2H8v-2H6v-2H4v-2H2V8H0V2h2z"/>
+    </symbol>
+    <symbol id="quote" viewBox="0 0 30 24">
+      <path fill="currentColor" d="M6 1h7v4H8v3H5v4h8v11H0V8h3V5h3zm17 0h7v4h-5v3h-3v4h8v11H17V8h3V5h3z"/>
+    </symbol>
   </svg>
 
   <a class="skip" href="#works">Перейти к работам</a>
@@ -37,9 +46,10 @@
     </a>
     <nav id="navigation" aria-label="Основное меню">
       <a href="#works">Работы</a>
+      <a href="#about">О студии</a>
       <a href="#services">Что делаем</a>
+      <a href="#reviews">Отзывы</a>
       <a href="https://t.me/stepdev_777" target="_blank" rel="noopener noreferrer">Канал <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-      <a href="https://t.me/otzivi_stepdev" target="_blank" rel="noopener noreferrer">Отзывы <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
     </nav>
     <a class="button message" href="https://t.me/madgek" target="_blank" rel="noopener noreferrer">
       <svg class="icon" aria-hidden="true"><use href="#telegram"/></svg> Написать нам
@@ -52,7 +62,7 @@
   <main>
     <section class="hero wrap" aria-labelledby="name">
       <div class="intro">
-        <h1 id="name">StepDev<svg class="cursor" viewBox="0 0 19 22" fill="currentColor" aria-hidden="true">
+        <h1 id="name">StepDev<span class="eyes" aria-hidden="true"><i></i><i></i></span><svg class="cursor" viewBox="0 0 19 22" fill="currentColor" aria-hidden="true">
           <path d="M1 1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v2h-7v2h1v2h1v2h1v2h-2v1h-2v1H9v-2H8v-2H7v-2H6v-2H5v1H4v2H3v1H1z"/>
         </svg></h1>
         <p>Помогаем студентам с&nbsp;IT&#8209;проектами&nbsp;—<br> от&nbsp;первой лабораторной до&nbsp;защиты диплома.</p>
@@ -65,10 +75,27 @@
       </div>
       <button class="computer" type="button" aria-label="Послушать мелодию StepDev" title="Послушать мелодию StepDev" disabled>
         <img src="./assets/hero.webp" alt="Улыбающийся ретрокомпьютер в синих наушниках" width="1402" height="1122" fetchpriority="high">
+        <svg class="spark" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="spark small" aria-hidden="true"><use href="#spark"/></svg>
         <svg class="note" aria-hidden="true"><use href="#music"/></svg>
         <svg class="note" aria-hidden="true"><use href="#music"/></svg>
       </button>
     </section>
+
+    <div class="ribbon">
+      <div class="tape">
+        <ul aria-label="Технологии, с которыми работаем">
+          <li>Python</li><li>JavaScript</li><li>React</li><li>SQL</li><li>Java</li>
+          <li>Node.js</li><li>C++</li><li>Flet</li><li>HTML</li><li>CSS</li>
+        </ul>
+      </div>
+      <button class="motion round" type="button" aria-label="Остановить анимации" title="Остановить анимации" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="pause" d="M8 5v14M16 5v14" stroke-width="3"/>
+          <path class="play" fill="currentColor" d="M6 4v16l13-8z"/>
+        </svg>
+      </button>
+    </div>
 
     <section class="work wrap" id="works" aria-labelledby="works-title">
       <div class="work-header">
@@ -118,10 +145,44 @@
       </ul>
     </section>
 
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="books">
+          <img src="./assets/studio.webp" alt="Учебники и синяя дискета с надписью StepDev" width="980" height="980" loading="lazy">
+          <svg class="spark" aria-hidden="true"><use href="#spark"/></svg>
+          <svg class="spark small" aria-hidden="true"><use href="#spark"/></svg>
+        </div>
+        <div class="story">
+          <h2 id="about-title">О StepDev</h2>
+          <p>Мы разработчики, инженеры и&nbsp;преподаватели. Помогаем студентам из&nbsp;России и&nbsp;СНГ разобраться в&nbsp;своих проектах. Работаем онлайн.</p>
+          <p>Иногда всё начинается со скриншота ошибки. Вместе находим строку, на&nbsp;которой программа падает, меняем код и&nbsp;проверяем, что получилось. А&nbsp;бывает, что на&nbsp;старте есть только тема диплома. Тогда мы помогаем придумать, что можно успеть за&nbsp;семестр, собрать прототип и&nbsp;подготовиться к&nbsp;вопросам комиссии.</p>
+          <p>Однажды мы сделали приложение и&nbsp;для себя. В&nbsp;нём храним архив проектов, чтобы по&nbsp;просьбе студента найти нужный файл даже через год.</p>
+          <a class="text-action" href="https://t.me/stepdev_777" target="_blank" rel="noopener noreferrer">Читать канал студии <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div class="founder wrap">
+        <svg aria-hidden="true"><use href="#quote"/></svg>
+        <div aria-live="polite">
+          <figure>
+            <blockquote>Помните, конечная цель вашей жизни — прожить счастливую, а&nbsp;не&nbsp;занятую жизнь.</blockquote>
+            <figcaption>Степан Сергеевич, руководитель StepDev</figcaption>
+          </figure>
+          <figure hidden>
+            <blockquote>Вы вдохновляете меня своими вопросами, старанием и&nbsp;прогрессом!</blockquote>
+            <figcaption><a href="https://t.me/stepdev_777/15" target="_blank" rel="noopener noreferrer">Из письма ученикам в канале StepDev <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+        </div>
+        <button type="button" class="text-action" hidden>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-4l2 2m0-5v5h-5m5 6a8 8 0 0 1-14 4l-2-2m0 5v-5h5"/></svg>
+          Другая цитата
+        </button>
+      </div>
+    </section>
+
     <section id="services" class="services wrap" aria-labelledby="services-title">
-      <div>
+      <div class="services-intro">
         <h2 id="services-title">Что делаем</h2>
-        <p>Мы разработчики, инженеры и&nbsp;преподаватели. Работаем онлайн со&nbsp;студентами из&nbsp;России и&nbsp;СНГ.</p>
+        <p>Можно прийти с&nbsp;одним вопросом по&nbsp;коду или работать с&nbsp;нами над&nbsp;проектом весь семестр.</p>
       </div>
       <div class="service-list">
         <details open>
@@ -148,6 +209,58 @@
           <summary>Индивидуальные занятия<svg class="icon" aria-hidden="true"><use href="#cross"/></svg></summary>
           <p>Разбираем одну тему или ваш проект целиком. На примерах показываем, как устроена программа, как её запустить и где искать причину ошибки.</p>
         </details>
+      </div>
+      <aside class="practice" aria-labelledby="practice-title" hidden>
+        <h3 id="practice-title">Вопрос на защите</h3>
+        <p class="question" aria-live="polite"></p>
+        <p class="answer" id="hint" hidden></p>
+        <div>
+          <button type="button" aria-expanded="false" aria-controls="hint">Подсказка</button>
+          <button type="button" class="another">Ещё вопрос <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="reviews wrap" id="reviews" aria-labelledby="reviews-title">
+      <div class="review-heading">
+        <h2 id="reviews-title">Отзывы студентов</h2>
+        <a class="text-action" href="https://t.me/otzivi_stepdev" target="_blank" rel="noopener noreferrer">Все отзывы в Telegram <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="review-controls" hidden>
+        <button type="button" class="round" aria-label="Предыдущий отзыв" aria-controls="quotes">
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+        <span class="counter"></span>
+        <button type="button" class="round" aria-label="Следующий отзыв" aria-controls="quotes">
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+      <div class="quotes" id="quotes" aria-live="polite" aria-atomic="true">
+        <figure>
+          <svg aria-hidden="true"><use href="#quote"/></svg>
+          <blockquote>Огромное спасибо Степану! Всегда на связи, отвечает оперативно. Работу выполняет быстро, качественно и на высоком уровне.</blockquote>
+          <figcaption>Максим <a href="https://t.me/otzivi_stepdev/23" target="_blank" rel="noopener noreferrer">Оригинал <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+        </figure>
+        <figure>
+          <svg aria-hidden="true"><use href="#quote"/></svg>
+          <blockquote>Но даже несмотря на строгие требования, команда StepDev помогла мне выполнить все лабораторные, которые были зачтены.</blockquote>
+          <figcaption>Дима, информатика <a href="https://t.me/otzivi_stepdev/38" target="_blank" rel="noopener noreferrer">Оригинал <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+        </figure>
+        <figure>
+          <svg aria-hidden="true"><use href="#quote"/></svg>
+          <blockquote>Портфолио для стипендии сделали отлично: всё структурировано, требования учтены. А самое главное быстро и в срок.</blockquote>
+          <figcaption>Портфолио для стипендии <a href="https://t.me/otzivi_stepdev/10" target="_blank" rel="noopener noreferrer">Оригинал <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+        </figure>
+        <figure>
+          <svg aria-hidden="true"><use href="#quote"/></svg>
+          <blockquote>…даже на моем старом ноуте не лагает навигация удобная темная тема вообще огонь…</blockquote>
+          <figcaption>Приложение на Flet <a href="https://t.me/otzivi_stepdev/15" target="_blank" rel="noopener noreferrer">Оригинал <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+        </figure>
+        <figure>
+          <svg aria-hidden="true"><use href="#quote"/></svg>
+          <blockquote>Исполнитель проявил глубокое понимание темы, за что я премного благодарна</blockquote>
+          <figcaption>Лабораторная работа <a href="https://t.me/otzivi_stepdev/2" target="_blank" rel="noopener noreferrer">Оригинал <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+        </figure>
       </div>
     </section>
   </main>
