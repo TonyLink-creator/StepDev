@@ -14,8 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="./assets/stepdev.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/dm-sans.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/onest-cyrillic.woff2">
-  <link rel="stylesheet" href="./style.css?v=2">
-  <script defer src="./script.js?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script defer src="./script.js?v=3"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -62,7 +62,44 @@
   <main>
     <section class="hero wrap" aria-labelledby="name">
       <div class="intro">
-        <h1 id="name">StepDev<span class="eyes" aria-hidden="true"><i></i><i></i></span><svg class="cursor" viewBox="0 0 19 22" fill="currentColor" aria-hidden="true">
+        <h1 id="name" aria-label="StepDev"><span>StepDev</span><button class="wordmark" type="button" hidden aria-label="Повторить анимацию StepDev" title="Повторить анимацию">
+          <svg viewBox="0 0 4140 1100" fill="currentColor" aria-hidden="true">
+            <defs>
+              <!-- Outlines from the local DM Sans instance (wght 725, opsz 40). -->
+              <path id="letter-e" d="M285 852Q208 852 150 820Q91 788 58 730Q25 672 25 597Q25 519 58 460Q90 400 149 366Q207 332 285 332Q359 332 416 364Q472 396 504 452Q536 507 536 577Q536 587 536 600Q535 612 534 625H122V542H398Q395 495 363 468Q332 440 285 440Q251 440 222 455Q193 470 176 502Q159 533 159 582V611Q159 651 175 680Q191 709 219 725Q248 741 283 741Q320 741 345 725Q369 709 382 682H521Q507 730 474 769Q440 807 392 829Q344 852 285 852Z"/>
+              <g id="iris">
+                <circle r="100" fill="var(--accent)"/>
+                <circle cx="-31" cy="-35" r="23" fill="var(--surface)"/>
+              </g>
+              <clipPath id="lid-p"><path/></clipPath>
+              <clipPath id="lid-d"><path/></clipPath>
+            </defs>
+            <g class="letters">
+              <path d="M291 852Q215 852 155 826Q95 800 61 750Q27 700 25 629H169Q171 660 185 685Q199 709 226 724Q253 738 290 738Q321 738 344 729Q368 720 382 701Q396 683 396 654Q396 625 381 605Q366 585 340 571Q314 556 282 545Q250 534 215 522Q130 493 85 447Q41 401 41 326Q41 264 71 220Q101 176 155 152Q209 128 279 128Q350 128 404 153Q457 177 489 223Q520 269 522 332H375Q375 305 362 285Q349 264 327 253Q305 241 275 241Q250 240 229 248Q207 256 195 273Q183 290 183 317Q183 341 194 358Q206 375 227 387Q248 400 278 411Q308 423 344 436Q397 454 441 478Q485 503 512 541Q538 580 538 643Q538 699 510 747Q481 794 426 823Q371 852 291 852Z"/>
+              <path d="M266 840Q214 840 174 823Q134 807 112 768Q90 729 90 663V453H5V344H90L105 209H226V344H358V453H226V664Q226 700 241 713Q256 727 292 727H355V840Z"/>
+              <use href="#letter-e"/>
+              <use href="#letter-e"/>
+              <path d="M164 840 5 344H148L265 750H270L387 344H529L370 840Z"/>
+            </g>
+            <g class="eyes">
+              <g>
+                <rect class="stem" width="136" height="696"/>
+                <path/>
+                <g clip-path="url(#lid-p)">
+                  <rect width="1900" y="-350" height="700" fill="var(--surface)"/>
+                  <use href="#iris"/>
+                </g>
+              </g>
+              <g>
+                <path/>
+                <g clip-path="url(#lid-d)">
+                  <rect width="1900" y="-350" height="700" fill="var(--surface)"/>
+                  <use href="#iris"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </button><svg class="cursor" viewBox="0 0 19 22" fill="currentColor" aria-hidden="true">
           <path d="M1 1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v1h2v2h-7v2h1v2h1v2h1v2h-2v1h-2v1H9v-2H8v-2H7v-2H6v-2H5v1H4v2H3v1H1z"/>
         </svg></h1>
         <p>Помогаем студентам с&nbsp;IT&#8209;проектами&nbsp;—<br> от&nbsp;первой лабораторной до&nbsp;защиты диплома.</p>
